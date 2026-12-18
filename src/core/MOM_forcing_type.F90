@@ -246,6 +246,15 @@ type, public :: forcing
     seaice_dust_flux => NULL(),      & !< Dust flux from seaice [R Z T-1 ~> kg m-2 s-1]
     atm_bc_flux => NULL(),           & !< Black carbon flux from atmosphere [R Z T-1 ~> kg m-2 s-1]
     seaice_bc_flux => NULL()           !< Black carbon flux from seaice [R Z T-1 ~> kg m-2 s-1]
+  real, pointer, dimension(:,:) :: Sa_ephyto1UVA => NULL() !< Prescribed UV dosage rate [nondim]
+  real, pointer, dimension(:,:) :: Sa_ephyto1UVB => NULL() !< Prescribed UV dosage rate [nondim]
+  real, pointer, dimension(:,:) :: Sa_ephyto1UVC => NULL() !< Prescribed UV dosage rate [nondim]
+  real, pointer, dimension(:,:) :: Sa_ephyto5UVA => NULL() !< Prescribed UV dosage rate [nondim]
+  real, pointer, dimension(:,:) :: Sa_ephyto5UVB => NULL() !< Prescribed UV dosage rate [nondim]
+  real, pointer, dimension(:,:) :: Sa_ephyto5UVC => NULL() !< Prescribed UV dosage rate [nondim]
+  real, pointer, dimension(:,:) :: Sa_ephyto7UVA => NULL() !< Prescribed UV dosage rate [nondim]
+  real, pointer, dimension(:,:) :: Sa_ephyto7UVB => NULL() !< Prescribed UV dosage rate [nondim]
+  real, pointer, dimension(:,:) :: Sa_ephyto7UVC => NULL() !< Prescribed UV dosage rate [nondim]
 
   real, pointer, dimension(:,:,:) :: &
     fracr_cat   => NULL(),           & !< per-category ice fraction [nondim]
@@ -2615,6 +2624,51 @@ subroutine fluxes_accumulate(flux_tmp, fluxes, G, wt2, forces)
       fluxes%seaice_bc_flux(i,j)  = wt1*fluxes%seaice_bc_flux(i,j) + wt2*flux_tmp%seaice_bc_flux(i,j)
     enddo ; enddo
   endif
+  if (associated(fluxes%Sa_ephyto1UVA) .and. associated(flux_tmp%Sa_ephyto1UVA)) then
+    do j=jsd,jed ; do i=isd,ied
+      fluxes%Sa_ephyto1UVA(i,j) = wt1*fluxes%Sa_ephyto1UVA(i,j) + wt2*flux_tmp%Sa_ephyto1UVA(i,j)
+    enddo ; enddo
+  endif
+  if (associated(fluxes%Sa_ephyto1UVB) .and. associated(flux_tmp%Sa_ephyto1UVB)) then
+    do j=jsd,jed ; do i=isd,ied
+      fluxes%Sa_ephyto1UVB(i,j) = wt1*fluxes%Sa_ephyto1UVB(i,j) + wt2*flux_tmp%Sa_ephyto1UVB(i,j)
+    enddo ; enddo
+  endif
+  if (associated(fluxes%Sa_ephyto1UVC) .and. associated(flux_tmp%Sa_ephyto1UVC)) then
+    do j=jsd,jed ; do i=isd,ied
+      fluxes%Sa_ephyto1UVC(i,j) = wt1*fluxes%Sa_ephyto1UVC(i,j) + wt2*flux_tmp%Sa_ephyto1UVC(i,j)
+    enddo ; enddo
+  endif
+  if (associated(fluxes%Sa_ephyto5UVA) .and. associated(flux_tmp%Sa_ephyto5UVA)) then
+    do j=jsd,jed ; do i=isd,ied
+      fluxes%Sa_ephyto5UVA(i,j) = wt1*fluxes%Sa_ephyto5UVA(i,j) + wt2*flux_tmp%Sa_ephyto5UVA(i,j)
+    enddo ; enddo
+  endif
+  if (associated(fluxes%Sa_ephyto5UVB) .and. associated(flux_tmp%Sa_ephyto5UVB)) then
+    do j=jsd,jed ; do i=isd,ied
+      fluxes%Sa_ephyto5UVB(i,j) = wt1*fluxes%Sa_ephyto5UVB(i,j) + wt2*flux_tmp%Sa_ephyto5UVB(i,j)
+    enddo ; enddo
+  endif
+  if (associated(fluxes%Sa_ephyto5UVC) .and. associated(flux_tmp%Sa_ephyto5UVC)) then
+    do j=jsd,jed ; do i=isd,ied
+      fluxes%Sa_ephyto5UVC(i,j) = wt1*fluxes%Sa_ephyto5UVC(i,j) + wt2*flux_tmp%Sa_ephyto5UVC(i,j)
+    enddo ; enddo
+  endif
+  if (associated(fluxes%Sa_ephyto7UVA) .and. associated(flux_tmp%Sa_ephyto7UVA)) then
+    do j=jsd,jed ; do i=isd,ied
+      fluxes%Sa_ephyto7UVA(i,j) = wt1*fluxes%Sa_ephyto7UVA(i,j) + wt2*flux_tmp%Sa_ephyto7UVA(i,j)
+    enddo ; enddo
+  endif
+  if (associated(fluxes%Sa_ephyto7UVB) .and. associated(flux_tmp%Sa_ephyto7UVB)) then
+    do j=jsd,jed ; do i=isd,ied
+      fluxes%Sa_ephyto7UVB(i,j) = wt1*fluxes%Sa_ephyto7UVB(i,j) + wt2*flux_tmp%Sa_ephyto7UVB(i,j)
+    enddo ; enddo
+  endif
+  if (associated(fluxes%Sa_ephyto7UVC) .and. associated(flux_tmp%Sa_ephyto7UVC)) then
+    do j=jsd,jed ; do i=isd,ied
+      fluxes%Sa_ephyto7UVC(i,j) = wt1*fluxes%Sa_ephyto7UVC(i,j) + wt2*flux_tmp%Sa_ephyto7UVC(i,j)
+    enddo ; enddo
+  endif
   if (associated(fluxes%fracr_cat) .and. associated(flux_tmp%fracr_cat)) then
     do n=1,size(fluxes%fracr_cat,dim=3) ; do j=jsd,jed ; do i=isd,ied
       fluxes%fracr_cat(i,j,n)  = wt1*fluxes%fracr_cat(i,j,n) + wt2*flux_tmp%fracr_cat(i,j,n)
@@ -3694,6 +3748,15 @@ subroutine allocate_forcing_by_group(G, fluxes, water, heat, ustar, press, &
   call myAlloc(fluxes%atm_bc_flux,isd,ied,jsd,jed, marbl)
   call myAlloc(fluxes%seaice_dust_flux,isd,ied,jsd,jed, marbl)
   call myAlloc(fluxes%seaice_bc_flux,isd,ied,jsd,jed, marbl)
+  call myAlloc(fluxes%Sa_ephyto1UVA,isd,ied,jsd,jed, marbl)
+  call myAlloc(fluxes%Sa_ephyto1UVB,isd,ied,jsd,jed, marbl)
+  call myAlloc(fluxes%Sa_ephyto1UVC,isd,ied,jsd,jed, marbl)
+  call myAlloc(fluxes%Sa_ephyto5UVA,isd,ied,jsd,jed, marbl)
+  call myAlloc(fluxes%Sa_ephyto5UVB,isd,ied,jsd,jed, marbl)
+  call myAlloc(fluxes%Sa_ephyto5UVC,isd,ied,jsd,jed, marbl)
+  call myAlloc(fluxes%Sa_ephyto7UVA,isd,ied,jsd,jed, marbl)
+  call myAlloc(fluxes%Sa_ephyto7UVB,isd,ied,jsd,jed, marbl)
+  call myAlloc(fluxes%Sa_ephyto7UVC,isd,ied,jsd,jed, marbl)
 
   ! These fields should only be allocated when receiving multiple ice categories
   if (present(ice_ncat)) then
@@ -3712,14 +3775,14 @@ subroutine allocate_forcing_by_ref(fluxes_ref, G, fluxes, turns)
                                                    !! quarter turns to use on the new grid.
 
   logical :: do_ustar, do_taumag, do_water, do_heat, do_salt, do_press, do_shelf
-  logical :: do_iceberg, do_heat_added, do_buoy, do_carbon
+  logical :: do_iceberg, do_heat_added, do_buoy, do_carbon, do_marbl
   logical :: even_turns  ! True if turns is absent or even
 
   call get_forcing_groups(fluxes_ref, do_water, do_heat, do_ustar, do_taumag, do_press, &
-      do_shelf, do_iceberg, do_salt, do_heat_added, do_buoy, do_carbon)
+      do_shelf, do_iceberg, do_salt, do_heat_added, do_buoy, do_carbon, marbl=do_marbl)
 
   call allocate_forcing_type(G, fluxes, do_water, do_heat, do_ustar, &
-      do_press, do_shelf, do_iceberg, do_salt, tau_mag=do_taumag, carbon=do_carbon)
+      do_press, do_shelf, do_iceberg, do_salt, tau_mag=do_taumag, carbon=do_carbon, marbl=do_marbl)
 
   ! The following fluxes would typically be allocated by the driver
   call myAlloc(fluxes%sw_vis_dir, G%isd, G%ied, G%jsd, G%jed, &
@@ -3849,7 +3912,7 @@ end subroutine allocate_mech_forcing_from_ref
 
 !> Return flags indicating which groups of forcings are allocated
 subroutine get_forcing_groups(fluxes, water, heat, ustar, tau_mag, press, shelf, &
-                             iceberg, salt, heat_added, buoy, carbon)
+                             iceberg, salt, heat_added, buoy, carbon, marbl)
   type(forcing), intent(in) :: fluxes  !< Reference flux fields
   logical, intent(out) :: water   !< True if fluxes contains water-based fluxes
   logical, intent(out) :: heat    !< True if fluxes contains heat-based fluxes
@@ -3862,6 +3925,7 @@ subroutine get_forcing_groups(fluxes, water, heat, ustar, tau_mag, press, shelf,
   logical, intent(out) :: heat_added !< True if fluxes contains explicit heat
   logical, intent(out) :: buoy    !< True if fluxes contains buoyancy fluxes
   logical, optional, intent(out) :: carbon  !< True if fluxes contains carbon fluxes
+  logical, optional, intent(out) :: marbl   !< True if fluxes contains MARBL forcings
 
   ! NOTE: heat, salt, heat_added, and buoy would typically depend on each other
   !   to some degree.  But since this would be enforced at the driver level,
@@ -3879,6 +3943,7 @@ subroutine get_forcing_groups(fluxes, water, heat, ustar, tau_mag, press, shelf,
   heat_added = associated(fluxes%heat_added)
   buoy = associated(fluxes%buoy)
   if (present(carbon)) carbon = associated(fluxes%carbon_content_lrunoff)
+  if (present(marbl)) marbl = associated(fluxes%nhx_dep)
 end subroutine get_forcing_groups
 
 
@@ -4008,6 +4073,15 @@ subroutine deallocate_forcing_type(fluxes)
   if (associated(fluxes%atm_bc_flux))          deallocate(fluxes%atm_bc_flux)
   if (associated(fluxes%seaice_dust_flux))     deallocate(fluxes%seaice_dust_flux)
   if (associated(fluxes%seaice_bc_flux))       deallocate(fluxes%seaice_bc_flux)
+  if (associated(fluxes%Sa_ephyto1UVA)) deallocate(fluxes%Sa_ephyto1UVA)
+  if (associated(fluxes%Sa_ephyto1UVB)) deallocate(fluxes%Sa_ephyto1UVB)
+  if (associated(fluxes%Sa_ephyto1UVC)) deallocate(fluxes%Sa_ephyto1UVC)
+  if (associated(fluxes%Sa_ephyto5UVA)) deallocate(fluxes%Sa_ephyto5UVA)
+  if (associated(fluxes%Sa_ephyto5UVB)) deallocate(fluxes%Sa_ephyto5UVB)
+  if (associated(fluxes%Sa_ephyto5UVC)) deallocate(fluxes%Sa_ephyto5UVC)
+  if (associated(fluxes%Sa_ephyto7UVA)) deallocate(fluxes%Sa_ephyto7UVA)
+  if (associated(fluxes%Sa_ephyto7UVB)) deallocate(fluxes%Sa_ephyto7UVB)
+  if (associated(fluxes%Sa_ephyto7UVC)) deallocate(fluxes%Sa_ephyto7UVC)
   if (associated(fluxes%fracr_cat))            deallocate(fluxes%fracr_cat)
   if (associated(fluxes%qsw_cat))              deallocate(fluxes%qsw_cat)
 
@@ -4152,6 +4226,24 @@ subroutine rotate_forcing(fluxes_in, fluxes, turns)
     call rotate_array(fluxes_in%BBL_tidal_dis, turns, fluxes%BBL_tidal_dis)
   if (associated(fluxes_in%ustar_tidal)) &
     call rotate_array(fluxes_in%ustar_tidal, turns, fluxes%ustar_tidal)
+  if (associated(fluxes_in%Sa_ephyto1UVA)) &
+    call rotate_array(fluxes_in%Sa_ephyto1UVA, turns, fluxes%Sa_ephyto1UVA)
+  if (associated(fluxes_in%Sa_ephyto1UVB)) &
+    call rotate_array(fluxes_in%Sa_ephyto1UVB, turns, fluxes%Sa_ephyto1UVB)
+  if (associated(fluxes_in%Sa_ephyto1UVC)) &
+    call rotate_array(fluxes_in%Sa_ephyto1UVC, turns, fluxes%Sa_ephyto1UVC)
+  if (associated(fluxes_in%Sa_ephyto5UVA)) &
+    call rotate_array(fluxes_in%Sa_ephyto5UVA, turns, fluxes%Sa_ephyto5UVA)
+  if (associated(fluxes_in%Sa_ephyto5UVB)) &
+    call rotate_array(fluxes_in%Sa_ephyto5UVB, turns, fluxes%Sa_ephyto5UVB)
+  if (associated(fluxes_in%Sa_ephyto5UVC)) &
+    call rotate_array(fluxes_in%Sa_ephyto5UVC, turns, fluxes%Sa_ephyto5UVC)
+  if (associated(fluxes_in%Sa_ephyto7UVA)) &
+    call rotate_array(fluxes_in%Sa_ephyto7UVA, turns, fluxes%Sa_ephyto7UVA)
+  if (associated(fluxes_in%Sa_ephyto7UVB)) &
+    call rotate_array(fluxes_in%Sa_ephyto7UVB, turns, fluxes%Sa_ephyto7UVB)
+  if (associated(fluxes_in%Sa_ephyto7UVC)) &
+    call rotate_array(fluxes_in%Sa_ephyto7UVC, turns, fluxes%Sa_ephyto7UVC)
 
   ! NOTE: Tracer fields are handled by FMS, so are left unrotated.  Any
   ! reads/writes to tr_fields must be appropriately rotated.
@@ -4425,6 +4517,24 @@ subroutine homogenize_forcing(fluxes, G, GV, US)
 
   if (associated(fluxes%BBL_tidal_dis)) &
     call homogenize_field_t(fluxes%BBL_tidal_dis, G, tmp_scale=US%L_to_Z**2*US%RZ3_T3_to_W_m2)
+  if (associated(fluxes%Sa_ephyto1UVA)) &
+    call homogenize_field_t(fluxes%Sa_ephyto1UVA, G)
+  if (associated(fluxes%Sa_ephyto1UVB)) &
+    call homogenize_field_t(fluxes%Sa_ephyto1UVB, G)
+  if (associated(fluxes%Sa_ephyto1UVC)) &
+    call homogenize_field_t(fluxes%Sa_ephyto1UVC, G)
+  if (associated(fluxes%Sa_ephyto5UVA)) &
+    call homogenize_field_t(fluxes%Sa_ephyto5UVA, G)
+  if (associated(fluxes%Sa_ephyto5UVB)) &
+    call homogenize_field_t(fluxes%Sa_ephyto5UVB, G)
+  if (associated(fluxes%Sa_ephyto5UVC)) &
+    call homogenize_field_t(fluxes%Sa_ephyto5UVC, G)
+  if (associated(fluxes%Sa_ephyto7UVA)) &
+    call homogenize_field_t(fluxes%Sa_ephyto7UVA, G)
+  if (associated(fluxes%Sa_ephyto7UVB)) &
+    call homogenize_field_t(fluxes%Sa_ephyto7UVB, G)
+  if (associated(fluxes%Sa_ephyto7UVC)) &
+    call homogenize_field_t(fluxes%Sa_ephyto7UVC, G)
 
   if (associated(fluxes%ustar_tidal)) &
     call homogenize_field_t(fluxes%ustar_tidal, G, tmp_scale=US%Z_to_m*US%s_to_T)

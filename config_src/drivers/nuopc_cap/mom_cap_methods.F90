@@ -360,6 +360,51 @@ subroutine mom_import(ocean_public, ocean_grid, importState, ice_ocean_boundary,
     file=__FILE__)) &
     return  ! bail out
   endif
+  if (associated(ice_ocean_boundary%Sa_ephyto1UVA)) then
+    call state_getimport(importState, 'Sa_ephyto1UVA', isc, iec, jsc, jec, &
+        ice_ocean_boundary%Sa_ephyto1UVA(:,:), rc=rc)
+    if (ChkErr(rc,__LINE__,u_FILE_u)) return
+  endif
+  if (associated(ice_ocean_boundary%Sa_ephyto1UVB)) then
+    call state_getimport(importState, 'Sa_ephyto1UVB', isc, iec, jsc, jec, &
+        ice_ocean_boundary%Sa_ephyto1UVB(:,:), rc=rc)
+    if (ChkErr(rc,__LINE__,u_FILE_u)) return
+  endif
+  if (associated(ice_ocean_boundary%Sa_ephyto1UVC)) then
+    call state_getimport(importState, 'Sa_ephyto1UVC', isc, iec, jsc, jec, &
+        ice_ocean_boundary%Sa_ephyto1UVC(:,:), rc=rc)
+    if (ChkErr(rc,__LINE__,u_FILE_u)) return
+  endif
+  if (associated(ice_ocean_boundary%Sa_ephyto5UVA)) then
+    call state_getimport(importState, 'Sa_ephyto5UVA', isc, iec, jsc, jec, &
+        ice_ocean_boundary%Sa_ephyto5UVA(:,:), rc=rc)
+    if (ChkErr(rc,__LINE__,u_FILE_u)) return
+  endif
+  if (associated(ice_ocean_boundary%Sa_ephyto5UVB)) then
+    call state_getimport(importState, 'Sa_ephyto5UVB', isc, iec, jsc, jec, &
+        ice_ocean_boundary%Sa_ephyto5UVB(:,:), rc=rc)
+    if (ChkErr(rc,__LINE__,u_FILE_u)) return
+  endif
+  if (associated(ice_ocean_boundary%Sa_ephyto5UVC)) then
+    call state_getimport(importState, 'Sa_ephyto5UVC', isc, iec, jsc, jec, &
+        ice_ocean_boundary%Sa_ephyto5UVC(:,:), rc=rc)
+    if (ChkErr(rc,__LINE__,u_FILE_u)) return
+  endif
+  if (associated(ice_ocean_boundary%Sa_ephyto7UVA)) then
+    call state_getimport(importState, 'Sa_ephyto7UVA', isc, iec, jsc, jec, &
+        ice_ocean_boundary%Sa_ephyto7UVA(:,:), rc=rc)
+    if (ChkErr(rc,__LINE__,u_FILE_u)) return
+  endif
+  if (associated(ice_ocean_boundary%Sa_ephyto7UVB)) then
+    call state_getimport(importState, 'Sa_ephyto7UVB', isc, iec, jsc, jec, &
+        ice_ocean_boundary%Sa_ephyto7UVB(:,:), rc=rc)
+    if (ChkErr(rc,__LINE__,u_FILE_u)) return
+  endif
+  if (associated(ice_ocean_boundary%Sa_ephyto7UVC)) then
+    call state_getimport(importState, 'Sa_ephyto7UVC', isc, iec, jsc, jec, &
+        ice_ocean_boundary%Sa_ephyto7UVC(:,:), rc=rc)
+    if (ChkErr(rc,__LINE__,u_FILE_u)) return
+  endif
 
   !----
   ! fine dust flux from atmosphere

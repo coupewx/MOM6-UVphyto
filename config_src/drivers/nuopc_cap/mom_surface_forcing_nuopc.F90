@@ -213,6 +213,15 @@ type, public :: ice_ocean_boundary_type
   real, pointer, dimension(:,:) :: seaice_dust_flux     =>NULL() !< Dust flux from seaice [kg m-2 s-1]
   real, pointer, dimension(:,:) :: atm_bc_flux          =>NULL() !< Black carbon flux from atmosphere [kg m-2 s-1]
   real, pointer, dimension(:,:) :: seaice_bc_flux       =>NULL() !< Black carbon flux from seaice [kg m-2 s-1]
+  real, pointer, dimension(:,:) :: Sa_ephyto1UVA => NULL() !< Prescribed UV dosage rate [nondim]
+  real, pointer, dimension(:,:) :: Sa_ephyto1UVB => NULL() !< Prescribed UV dosage rate [nondim]
+  real, pointer, dimension(:,:) :: Sa_ephyto1UVC => NULL() !< Prescribed UV dosage rate [nondim]
+  real, pointer, dimension(:,:) :: Sa_ephyto5UVA => NULL() !< Prescribed UV dosage rate [nondim]
+  real, pointer, dimension(:,:) :: Sa_ephyto5UVB => NULL() !< Prescribed UV dosage rate [nondim]
+  real, pointer, dimension(:,:) :: Sa_ephyto5UVC => NULL() !< Prescribed UV dosage rate [nondim]
+  real, pointer, dimension(:,:) :: Sa_ephyto7UVA => NULL() !< Prescribed UV dosage rate [nondim]
+  real, pointer, dimension(:,:) :: Sa_ephyto7UVB => NULL() !< Prescribed UV dosage rate [nondim]
+  real, pointer, dimension(:,:) :: Sa_ephyto7UVC => NULL() !< Prescribed UV dosage rate [nondim]
   real, pointer, dimension(:,:) :: afracr               =>NULL() !< Fractional atmosphere coverage wrt ocean [1]
   real, pointer, dimension(:,:) :: swnet_afracr         =>NULL() !< Net shortwave radiation times atmosphere fraction
                                                                  !! positive => into the ocean [W m-2]
@@ -654,6 +663,19 @@ subroutine convert_IOB_to_fluxes(IOB, fluxes, index_bounds, Time, valid_time, G,
                                            IOB%nhx_dep, IOB%noy_dep, IOB%atm_co2_prog, IOB%atm_co2_diag, &
                                            IOB%afracr, IOB%swnet_afracr, IOB%ifrac_n, IOB%swpen_ifrac_n, &
                                            Time, G, US, i0, j0, fluxes, CS%marbl_forcing_CSp)
+  if (CS%use_MARBL_tracers) then
+    do j=js,je ; do i=is,ie
+      fluxes%Sa_ephyto1UVA(i,j) = IOB%Sa_ephyto1UVA(i-i0,j-j0)
+      fluxes%Sa_ephyto1UVB(i,j) = IOB%Sa_ephyto1UVB(i-i0,j-j0)
+      fluxes%Sa_ephyto1UVC(i,j) = IOB%Sa_ephyto1UVC(i-i0,j-j0)
+      fluxes%Sa_ephyto5UVA(i,j) = IOB%Sa_ephyto5UVA(i-i0,j-j0)
+      fluxes%Sa_ephyto5UVB(i,j) = IOB%Sa_ephyto5UVB(i-i0,j-j0)
+      fluxes%Sa_ephyto5UVC(i,j) = IOB%Sa_ephyto5UVC(i-i0,j-j0)
+      fluxes%Sa_ephyto7UVA(i,j) = IOB%Sa_ephyto7UVA(i-i0,j-j0)
+      fluxes%Sa_ephyto7UVB(i,j) = IOB%Sa_ephyto7UVB(i-i0,j-j0)
+      fluxes%Sa_ephyto7UVC(i,j) = IOB%Sa_ephyto7UVC(i-i0,j-j0)
+    enddo ; enddo
+  endif
 
   ! wave to ocean coupling
   if ( associated(IOB%lamult)) then

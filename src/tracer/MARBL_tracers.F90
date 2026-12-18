@@ -266,6 +266,15 @@ type, public :: MARBL_tracers_CS ; private
 
   !> Indices for forcing fields required to compute interior tendencies
   integer :: dustflux_ind  !< index of MARBL forcing field array to copy dust flux into
+  integer :: sa_ephyto1uva_ind !< index of MARBL forcing field array for Sa_ephyto1UVA
+  integer :: sa_ephyto1uvb_ind !< index of MARBL forcing field array for Sa_ephyto1UVB
+  integer :: sa_ephyto1uvc_ind !< index of MARBL forcing field array for Sa_ephyto1UVC
+  integer :: sa_ephyto5uva_ind !< index of MARBL forcing field array for Sa_ephyto5UVA
+  integer :: sa_ephyto5uvb_ind !< index of MARBL forcing field array for Sa_ephyto5UVB
+  integer :: sa_ephyto5uvc_ind !< index of MARBL forcing field array for Sa_ephyto5UVC
+  integer :: sa_ephyto7uva_ind !< index of MARBL forcing field array for Sa_ephyto7UVA
+  integer :: sa_ephyto7uvb_ind !< index of MARBL forcing field array for Sa_ephyto7UVB
+  integer :: sa_ephyto7uvc_ind !< index of MARBL forcing field array for Sa_ephyto7UVC
   integer :: PAR_col_frac_ind  !< index of MARBL forcing field array to copy PAR column fraction into
   integer :: surf_shortwave_ind  !< index of MARBL forcing field array to copy surface shortwave into
   integer :: potemp_ind  !< index of MARBL forcing field array to copy potential temperature into
@@ -504,6 +513,15 @@ subroutine configure_MARBL_tracers(GV, US, param_file, CS)
 
   !     ii. store all interior forcing indices
   CS%dustflux_ind = -1
+  CS%sa_ephyto1uva_ind = -1
+  CS%sa_ephyto1uvb_ind = -1
+  CS%sa_ephyto1uvc_ind = -1
+  CS%sa_ephyto5uva_ind = -1
+  CS%sa_ephyto5uvb_ind = -1
+  CS%sa_ephyto5uvc_ind = -1
+  CS%sa_ephyto7uva_ind = -1
+  CS%sa_ephyto7uvb_ind = -1
+  CS%sa_ephyto7uvc_ind = -1
   CS%PAR_col_frac_ind = -1
   CS%surf_shortwave_ind = -1
   CS%potemp_ind = -1
@@ -526,6 +544,24 @@ subroutine configure_MARBL_tracers(GV, US, param_file, CS)
     select case (trim(MARBL_instances%interior_tendency_forcings(m)%metadata%varname))
       case('Dust Flux')
         CS%dustflux_ind = m
+      case('Sa_ephyto1UVA')
+        CS%sa_ephyto1uva_ind = m
+      case('Sa_ephyto1UVB')
+        CS%sa_ephyto1uvb_ind = m
+      case('Sa_ephyto1UVC')
+        CS%sa_ephyto1uvc_ind = m
+      case('Sa_ephyto5UVA')
+        CS%sa_ephyto5uva_ind = m
+      case('Sa_ephyto5UVB')
+        CS%sa_ephyto5uvb_ind = m
+      case('Sa_ephyto5UVC')
+        CS%sa_ephyto5uvc_ind = m
+      case('Sa_ephyto7UVA')
+        CS%sa_ephyto7uva_ind = m
+      case('Sa_ephyto7UVB')
+        CS%sa_ephyto7uvb_ind = m
+      case('Sa_ephyto7UVC')
+        CS%sa_ephyto7uvc_ind = m
       case('PAR Column Fraction')
         CS%PAR_col_frac_ind = m
       case('Surface Shortwave')
@@ -1676,6 +1712,34 @@ subroutine MARBL_tracers_column_physics(h_old, ea, eb, fluxes, dt, G, GV, US, CS
       if (CS%dustflux_ind > 0) &
         MARBL_instances%interior_tendency_forcings(CS%dustflux_ind)%field_0d(1) = &
             fluxes%dust_flux(i,j) * US%RZ_T_to_kg_m2s
+      ! Pass each prescribed UV dosage directly as a column scalar to MARBL.
+      if (CS%sa_ephyto1uva_ind > 0) &
+        MARBL_instances%interior_tendency_forcings(CS%sa_ephyto1uva_ind)%field_0d(1) = &
+            fluxes%Sa_ephyto1UVA(i,j)
+      if (CS%sa_ephyto1uvb_ind > 0) &
+        MARBL_instances%interior_tendency_forcings(CS%sa_ephyto1uvb_ind)%field_0d(1) = &
+            fluxes%Sa_ephyto1UVB(i,j)
+      if (CS%sa_ephyto1uvc_ind > 0) &
+        MARBL_instances%interior_tendency_forcings(CS%sa_ephyto1uvc_ind)%field_0d(1) = &
+            fluxes%Sa_ephyto1UVC(i,j)
+      if (CS%sa_ephyto5uva_ind > 0) &
+        MARBL_instances%interior_tendency_forcings(CS%sa_ephyto5uva_ind)%field_0d(1) = &
+            fluxes%Sa_ephyto5UVA(i,j)
+      if (CS%sa_ephyto5uvb_ind > 0) &
+        MARBL_instances%interior_tendency_forcings(CS%sa_ephyto5uvb_ind)%field_0d(1) = &
+            fluxes%Sa_ephyto5UVB(i,j)
+      if (CS%sa_ephyto5uvc_ind > 0) &
+        MARBL_instances%interior_tendency_forcings(CS%sa_ephyto5uvc_ind)%field_0d(1) = &
+            fluxes%Sa_ephyto5UVC(i,j)
+      if (CS%sa_ephyto7uva_ind > 0) &
+        MARBL_instances%interior_tendency_forcings(CS%sa_ephyto7uva_ind)%field_0d(1) = &
+            fluxes%Sa_ephyto7UVA(i,j)
+      if (CS%sa_ephyto7uvb_ind > 0) &
+        MARBL_instances%interior_tendency_forcings(CS%sa_ephyto7uvb_ind)%field_0d(1) = &
+            fluxes%Sa_ephyto7UVB(i,j)
+      if (CS%sa_ephyto7uvc_ind > 0) &
+        MARBL_instances%interior_tendency_forcings(CS%sa_ephyto7uvc_ind)%field_0d(1) = &
+            fluxes%Sa_ephyto7UVC(i,j)
 
       !       TODO: Support PAR (currently just using single subcolumn)
       !             (Look for Pen_sw_bnd?)

@@ -819,6 +819,15 @@ subroutine InitializeAdvertise(gcomp, importState, exportState, clock, rc)
               Ice_ocean_boundary% seaice_bc_flux (isc:iec,jsc:jec),      &
               Ice_ocean_boundary% atm_co2_prog (isc:iec,jsc:jec),    &
               Ice_ocean_boundary% atm_co2_diag (isc:iec,jsc:jec),    &
+              Ice_ocean_boundary% Sa_ephyto1UVA (isc:iec,jsc:jec), &
+              Ice_ocean_boundary% Sa_ephyto1UVB (isc:iec,jsc:jec), &
+              Ice_ocean_boundary% Sa_ephyto1UVC (isc:iec,jsc:jec), &
+              Ice_ocean_boundary% Sa_ephyto5UVA (isc:iec,jsc:jec), &
+              Ice_ocean_boundary% Sa_ephyto5UVB (isc:iec,jsc:jec), &
+              Ice_ocean_boundary% Sa_ephyto5UVC (isc:iec,jsc:jec), &
+              Ice_ocean_boundary% Sa_ephyto7UVA (isc:iec,jsc:jec), &
+              Ice_ocean_boundary% Sa_ephyto7UVB (isc:iec,jsc:jec), &
+              Ice_ocean_boundary% Sa_ephyto7UVC (isc:iec,jsc:jec), &
               source=0.0)
     endif
   endif
@@ -909,6 +918,15 @@ subroutine InitializeAdvertise(gcomp, importState, exportState, clock, rc)
     call fld_list_add(fldsToOcn_num, fldsToOcn, "Fioi_bcpho"                 , "will provide")
     call fld_list_add(fldsToOcn_num, fldsToOcn, "Sa_co2prog"        , "will provide") !-> prognostic CO2 from atm
     call fld_list_add(fldsToOcn_num, fldsToOcn, "Sa_co2diag"        , "will provide") !-> diagnostic CO2 from atm
+    call fld_list_add(fldsToOcn_num, fldsToOcn, "Sa_ephyto1UVA", "will provide")
+    call fld_list_add(fldsToOcn_num, fldsToOcn, "Sa_ephyto1UVB", "will provide")
+    call fld_list_add(fldsToOcn_num, fldsToOcn, "Sa_ephyto1UVC", "will provide")
+    call fld_list_add(fldsToOcn_num, fldsToOcn, "Sa_ephyto5UVA", "will provide")
+    call fld_list_add(fldsToOcn_num, fldsToOcn, "Sa_ephyto5UVB", "will provide")
+    call fld_list_add(fldsToOcn_num, fldsToOcn, "Sa_ephyto5UVC", "will provide")
+    call fld_list_add(fldsToOcn_num, fldsToOcn, "Sa_ephyto7UVA", "will provide")
+    call fld_list_add(fldsToOcn_num, fldsToOcn, "Sa_ephyto7UVB", "will provide")
+    call fld_list_add(fldsToOcn_num, fldsToOcn, "Sa_ephyto7UVC", "will provide")
   endif
 
   if (use_waves) then
